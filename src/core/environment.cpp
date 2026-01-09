@@ -1,7 +1,6 @@
 #include "sival/core/environment.hpp"
-#include "sival/abstractions/abstractdriverresolver.hpp"
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 // --- Konstruktor ---
 Environment::Environment(AbstractDriverResolver& resolver)

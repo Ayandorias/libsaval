@@ -35,7 +35,12 @@ add_library(libSiVAL SHARED
 
   include/sival/core/exceptions.hpp
   include/sival/core/roleconfig.hpp
+
+  include/sival/core/environment.hpp  src/core/environment.cpp
+
+
   README.md
+  include/sival/utils/filehandler.hpp src/filehandler.cpp
 )
 
 # -------------------------------------------------------------------------
@@ -64,7 +69,7 @@ target_include_directories(libSiVAL PUBLIC
 # -------------------------------------------------------------------------
 # 4. PCH setzen (Nach Generierung und Include-Pfad-Setzung)
 # -------------------------------------------------------------------------
-target_precompile_headers(libSiVAL PRIVATE
+target_precompile_headers(libSiVAL PUBLIC
     "${CMAKE_CURRENT_BINARY_DIR}/include/sival/libsival_export.hpp"
 )
 

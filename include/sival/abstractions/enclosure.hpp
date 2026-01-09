@@ -2,8 +2,9 @@
 
 #include <string>
 #include "sival/libsival.hpp" // For EnclosureType
+#include "sival/libsival_export.hpp"
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 /**
  * @class AbstractEnclosure
@@ -48,7 +49,7 @@ public:
      * @brief Returns the type identifier of this enclosure.
      * @return The `EnclosureType` value set by the derived class's constructor.
      */
-    SiVAL::EnclosureType type();
+    SiVAL::Engine::EnclosureType type();
 
     /**
      * @brief Returns the internal net volume of the enclosure.
@@ -61,7 +62,7 @@ protected:
      * @brief Protected constructor for use by derived classes.
      * @param type The `EnclosureType` identifier for this enclosure.
      */
-    explicit AbstractEnclosure(SiVAL::EnclosureType type);
+    explicit AbstractEnclosure(EnclosureType type);
 
     /**
      * @brief Protected constructor for use by derived classes.
@@ -73,7 +74,7 @@ protected:
     explicit AbstractEnclosure(const std::string& json);
 
     /// The type identifier, set in the constructor by the derived class.
-    SiVAL::EnclosureType m_type;
+    SiVAL::Engine::EnclosureType m_type;
 
     /// The internal net volume of the enclosure in liters.
     double m_volume;

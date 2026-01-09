@@ -7,7 +7,6 @@
  */
 
 //// begin includes
-#include <fstream>
 #include <nlohmann/json.hpp>
 //// end includes
 
@@ -35,8 +34,7 @@
 //// begin static functions
 //// end static functions
 
-namespace SiVAL {
-namespace Driver {
+namespace SiVAL::Engine::Driver {
 //// begin public member methods
 std::shared_ptr<AbstractDriver> Factory::create(DriverRole expectedRole, const std::string& jsonFilePath) {
     // // --- Step 1: Open and parse the JSON file once ---
@@ -106,5 +104,4 @@ std::shared_ptr<AbstractDriver> Factory::create(DriverRole expectedRole, const s
 
 //// begin private member methods
 //// end private member methods
-}
 }

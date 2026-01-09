@@ -28,15 +28,14 @@
 //// begin extern declaration
 //// end extern declaration
 
-namespace SiVAL {
-namespace Driver {
+namespace SiVAL::Engine::Driver {
 /**
  * class AbstractLowFrequencyDriver
  *
  * @brief
  *
  */
-class LIB_SIVAL_EXPORT LowDriver : public SiVAL::AbstractDriver
+class LIB_SIVAL_EXPORT LowDriver : public AbstractDriver
 {
 
     //// begin public member methods
@@ -75,5 +74,4 @@ protected:
 private:
     //// end private member
 };
-}
 }

@@ -37,7 +37,7 @@
  * distinct from external dependencies and logically grouped under the library's
  * principal designation.
  */
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 /**
  * @namespace SiVAL::AbstractEnclosure

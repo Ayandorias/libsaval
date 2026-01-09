@@ -2,11 +2,10 @@
 
 #include <memory>
 #include "sival/abstractions/enclosure.hpp"
-#include "sival/abstractions/driver.hpp"
 #include "sival/core/roleconfig.hpp"
 #include "sival/libsival.hpp"
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 /**
  * @class AbstractResponse
@@ -48,19 +47,19 @@ public:
      * @param driver A `shared_ptr` to the const driver object.
      * @param count The quantity of identical drivers for the simulation.
      */
-    void setDriver(std::shared_ptr<const SiVAL::AbstractDriver> driver, int count);
+    void setDriver(std::shared_ptr<const SiVAL::Engine::AbstractDriver> driver, int count);
 
     /**
      * @brief Assigns a new enclosure to the response calculation.
      * @param enclosure A reference to the new enclosure object.
      */
-    void setEnclosure(SiVAL::AbstractEnclosure& enclosure);
+    void setEnclosure(AbstractEnclosure& enclosure);
 
     /**
      * @brief Returns the type of this response.
      * @return The `ResponseType` value set in the constructor.
      */
-    ResponseType type();
+    virtual ResponseType type() = 0;
 
     /**
      * @brief Pure virtual calculation function that must be implemented by derived classes.
@@ -73,10 +72,10 @@ public:
 
 protected:
     /// A `shared_ptr` to the driver used for the calculation.
-    std::shared_ptr<const SiVAL::AbstractDriver> m_driver;
+    std::shared_ptr<const AbstractDriver> m_driver;
 
     /// A reference to the enclosure.
-    SiVAL::AbstractEnclosure& m_enclosure;
+    AbstractEnclosure& m_enclosure;
 
     /// The type of this response, set in the constructor.
     ResponseType m_type;

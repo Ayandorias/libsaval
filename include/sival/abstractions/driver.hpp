@@ -30,7 +30,7 @@
 //// begin extern declaration
 //// end extern declaration
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 /**
  * @class AbstractDriver
  *

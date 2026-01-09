@@ -28,7 +28,7 @@
 //// begin extern declaration
 //// end extern declaration
 
-namespace SiVAL::Enclosure {
+namespace SiVAL::Engine::Enclosure {
 /**
  * class Vented
  *

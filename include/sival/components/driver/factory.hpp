@@ -28,8 +28,7 @@
 //// begin extern declaration
 //// end extern declaration
 
-namespace SiVAL {
-namespace Driver {
+namespace SiVAL::Engine::Driver {
 /**
  * @class Factory
  * @brief Serves as a polymorphic constructor for instantiating AbstractDriver
@@ -55,7 +54,7 @@ class LIB_SIVAL_EXPORT Factory
 
     //// begin public member methods
 public:
-    static std::shared_ptr<AbstractDriver> create(SiVAL::DriverRole expectedRole, const std::string& jsonFilePath);
+    static std::shared_ptr<AbstractDriver> create(DriverRole expectedRole, const std::string& jsonFilePath);
     //// end public member methods
 
     //// begin public member methods (internal use only)
@@ -87,5 +86,4 @@ protected:
 private:
     //// end private member
 };
-}
 }

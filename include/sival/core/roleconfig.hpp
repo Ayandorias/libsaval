@@ -3,11 +3,11 @@
 #include <memory>
 
 // Forward declaration to avoid including the full driver header
-namespace SiVAL {
+namespace SiVAL::Engine {
 class AbstractDriver;
 }
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 /**
  * @class RoleConfig

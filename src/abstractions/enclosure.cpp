@@ -28,7 +28,7 @@
 //// begin static definitions
 //// end static definitions
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 //// begin static functions
 //// end static functions
 
@@ -38,7 +38,7 @@ AbstractEnclosure::~AbstractEnclosure() {
 void AbstractEnclosure::setVolume(double vol) {
     m_volume = vol;
 }
-SiVAL::EnclosureType AbstractEnclosure::type() {
+EnclosureType AbstractEnclosure::type() {
     return m_type;
 }
 double AbstractEnclosure::volume() {
@@ -50,7 +50,7 @@ double AbstractEnclosure::volume() {
 //// end public member methods (internal use only)
 
 //// begin protected member methods
-AbstractEnclosure::AbstractEnclosure(SiVAL::EnclosureType type)
+AbstractEnclosure::AbstractEnclosure(SiVAL::Engine::EnclosureType type)
     : m_type(type) {
 }
 AbstractEnclosure::AbstractEnclosure(const std::string &json) {

@@ -31,11 +31,10 @@
 //// begin static functions
 //// end static functions
 
-namespace SiVAL {
-namespace Driver {
+namespace SiVAL::Engine::Driver {
 //// begin public member methods
 LowDriver::LowDriver(nlohmann::json &data)
-    :SiVAL::AbstractDriver(data) {
+    :AbstractDriver(data) {
 }
 
 LowDriver::~LowDriver() {
@@ -53,5 +52,4 @@ LowDriver::~LowDriver() {
 
 //// begin private member methods
 //// end private member methods
-}
 }

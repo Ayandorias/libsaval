@@ -4,7 +4,7 @@ namespace SiVAL {
 class AbstractDriverResolver;
 }
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 /**
  * @class Environment

@@ -31,8 +31,7 @@
 //// begin static functions
 //// end static functions
 
-namespace SiVAL {
-namespace Enclosure {
+namespace SiVAL::Engine::Enclosure {
 
 //// begin public member methods
 std::unique_ptr<AbstractEnclosure> Factory::create(EnclosureType type) {
@@ -51,5 +50,4 @@ std::unique_ptr<AbstractEnclosure> Factory::create(EnclosureType type) {
 
 //// begin private member methods
 //// end private member methods
-}
 }

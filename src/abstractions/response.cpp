@@ -31,22 +31,23 @@
 //// begin static functions
 //// end static functions
 
+namespace SiVAL::Engine {
 //// begin public member methods
-SiVAL::AbstractResponse::AbstractResponse(ResponseType type, AbstractEnclosure &enclosure)
+AbstractResponse::AbstractResponse(ResponseType type, AbstractEnclosure &enclosure)
     : m_type(type), m_enclosure(enclosure) {
 }
 
-SiVAL::AbstractResponse::~AbstractResponse() {
+AbstractResponse::~AbstractResponse() {
 }
-void SiVAL::AbstractResponse::setDriver(SiVAL::RoleConfig config) {
+void AbstractResponse::setDriver(SiVAL::Engine::RoleConfig config) {
     m_driver = config.driver;
     m_count = config.count;
 }
-void SiVAL::AbstractResponse::setDriver(std::shared_ptr<const SiVAL::AbstractDriver> driver, int count) {
+void AbstractResponse::setDriver(std::shared_ptr<const AbstractDriver> driver, int count) {
     m_driver = driver;
     m_count = count;
 }
-void SiVAL::AbstractResponse::setEnclosure(AbstractEnclosure &enclosure) {
+void AbstractResponse::setEnclosure(AbstractEnclosure &enclosure) {
     m_enclosure = enclosure;
 }
 
@@ -63,3 +64,4 @@ void SiVAL::AbstractResponse::setEnclosure(AbstractEnclosure &enclosure) {
 
 //// begin private member methods
 //// end private member methods
+}

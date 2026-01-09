@@ -30,16 +30,16 @@
 
 //// begin static functions
 //// end static functions
-
+namespace SiVAL::Engine::Enclosure {
 //// begin public member methods
-SiVAL::Enclosure::Vented::Vented()
-    :AbstractEnclosure(SiVAL::EnclosureType::Vented) {
+Vented::Vented()
+    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Vented) {
 }
-SiVAL::Enclosure::Vented::Vented(const std::string &json)
-    :AbstractEnclosure(SiVAL::EnclosureType::Vented) {
+Vented::Vented(const std::string &json)
+    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Vented) {
 
 }
-SiVAL::Enclosure::Vented::~Vented() {
+Vented::~Vented() {
 }
 //// end public member methods
 
@@ -54,3 +54,4 @@ SiVAL::Enclosure::Vented::~Vented() {
 
 //// begin private member methods
 //// end private member methods
+}

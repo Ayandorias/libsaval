@@ -28,7 +28,7 @@
 //// begin extern declaration
 //// end extern declaration
 
-namespace SiVAL::Utils {
+namespace SiVAL::Engine::Utils {
 /**
  * @class SIConverter
  * @brief A utility class providing static methods for unit conversions.

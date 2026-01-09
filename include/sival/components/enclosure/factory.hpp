@@ -28,8 +28,7 @@
 //// begin extern declaration
 //// end extern declaration
 
-namespace SiVAL {
-namespace Enclosure {
+namespace SiVAL::Engine::Enclosure {
 
 /**
  * @class Factory
@@ -55,7 +54,7 @@ class LIB_SIVAL_EXPORT Factory
 
     //// begin public member methods
 public:
-    static std::unique_ptr<AbstractEnclosure> create(SiVAL::EnclosureType type);
+    static std::unique_ptr<AbstractEnclosure> create(EnclosureType type);
     //// end public member methods
 
     //// begin public member methods (internal use only)
@@ -87,5 +86,4 @@ protected:
 private:
     //// end private member
 };
-}
 }

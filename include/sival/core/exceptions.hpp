@@ -3,8 +3,9 @@
 // #include <stdexcept>
 #include <string>
 #include <sival/libsival.hpp>
+#include <sival/libsival_export.hpp>
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 class LIB_SIVAL_EXPORT Exception : public std::exception {
 public:
@@ -14,30 +15,31 @@ public:
     const std::string errorMsg() const {
         return m_message;
     }
-    const SiVAL::ErrorCode errorCode() const {
+    const SiVAL::Engine::ErrorCode errorCode() const {
         return m_err;
     }
 
 protected:
-    Exception(const std::string &msg, SiVAL::ErrorCode err)
+    Exception(const std::string &msg, SiVAL::Engine::ErrorCode err)
         : m_message(msg), m_err(err) {
     }
     std::string m_message;
-    SiVAL::ErrorCode m_err;
+    SiVAL::Engine::ErrorCode m_err;
 };
 
 namespace Exceptions {
-class OutOfRange : public Exception {
+
+class LIB_SIVAL_EXPORT OutOfRange : public Exception {
 public:
     OutOfRange(const std::string &msg)
-        : Exception(msg, SiVAL::ErrorCode::OutOfRange) {
+        : Exception(msg, SiVAL::Engine::ErrorCode::OutOfRange) {
     }
 };
 
 class FileAccessError : public Exception {
 public:
     FileAccessError(const std::string &msg)
-        :Exception(msg, SiVAL::ErrorCode::FileAccessError) {
+        :Exception(msg, SiVAL::Engine::ErrorCode::FileAccessError) {
     }
 };
 } // namespace Exception

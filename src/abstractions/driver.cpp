@@ -7,8 +7,6 @@
  */
 
 //// begin includes
-#include <fstream>
-#include <stdexcept>
 #include <nlohmann/json.hpp>
 //// end includes
 
@@ -21,7 +19,7 @@
 //// end project specific includes
 
 //// begin using namespaces
-using namespace SiVAL::Utils;
+using namespace SiVAL::Engine::Utils;
 using json = nlohmann::json;
 //// end using namespaces
 
@@ -37,7 +35,7 @@ using json = nlohmann::json;
 //// begin static functions
 //// end static functions
 
-namespace SiVAL {
+namespace SiVAL::Engine {
 
 //// begin public member methods
 AbstractDriver::AbstractDriver(nlohmann::json &data) {
@@ -381,7 +379,7 @@ const std::string& AbstractDriver::material() const
 //// begin protected member methods (internal use only)
 double AbstractDriver::calculateQes() const {
     if (m_bl == 0) return 0; // Avoid division by zero
-    return (2 * SiVAL::PI * m_fs * m_mms_kg * m_re) / (m_bl * m_bl);
+    return (2 * SiVAL::Engine::PI * m_fs * m_mms_kg * m_re) / (m_bl * m_bl);
 }
 
 double AbstractDriver::calculateQts() const {
@@ -390,18 +388,18 @@ double AbstractDriver::calculateQts() const {
 }
 
 double AbstractDriver::calculateCms() const {
-    const double term = 2 * SiVAL::PI * m_fs;
+    const double term = 2 * SiVAL::Engine::PI * m_fs;
     if (term == 0 || m_mms_kg == 0) return 0; // Avoid division by zero
     return 1.0 / ((term * term) * m_mms_kg);
 }
 
 double AbstractDriver::calculateKms() const {
-    const double term = 2 * SiVAL::PI * m_fs;
+    const double term = 2 * SiVAL::Engine::PI * m_fs;
     return (term * term) * m_mms_kg;
 }
 
 double AbstractDriver::calculateVas() const {
-    return RHO0 * SiVAL::C_SOUND * SiVAL::C_SOUND * m_sd_m2 * m_sd_m2 * m_cms; // Use the now-guaranteed-to-be-set m_cms
+    return RHO0 * SiVAL::Engine::C_SOUND * SiVAL::Engine::C_SOUND * m_sd_m2 * m_sd_m2 * m_cms; // Use the now-guaranteed-to-be-set m_cms
 }
 
 std::optional<double> AbstractDriver::calculateVd() const {
@@ -412,9 +410,9 @@ std::optional<double> AbstractDriver::calculateVd() const {
 }
 
 double AbstractDriver::calculateSensitivity() const {
-    if (SiVAL::C_SOUND == 0 || m_qes == 0) return 0; // Avoid division by zero
+    if (SiVAL::Engine::C_SOUND == 0 || m_qes == 0) return 0; // Avoid division by zero
 
-    const double eta0 = (4 * SiVAL::PI * SiVAL::PI * std::pow(m_fs, 3) * m_vas_m3) / (std::pow(SiVAL::C_SOUND, 3) * m_qes);
+    const double eta0 = (4 * SiVAL::Engine::PI * SiVAL::Engine::PI * std::pow(m_fs, 3) * m_vas_m3) / (std::pow(SiVAL::Engine::C_SOUND, 3) * m_qes);
 
     if (eta0 <= 0) return 0; // Logarithm is undefined for non-positive numbers
 
