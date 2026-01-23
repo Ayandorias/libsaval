@@ -13,7 +13,7 @@
 //// end system includes
 
 //// begin project specific includes
-#include "sival/components/driver/lowdriver.hpp"
+#include "sival/components/driver/woofer.hpp"
 //// end project specific includes
 
 //// begin using namespaces
@@ -33,11 +33,11 @@
 
 namespace SiVAL::Engine::Driver {
 //// begin public member methods
-LowDriver::LowDriver(nlohmann::json &data)
+Woofer::Woofer(nlohmann::json data)
     :AbstractDriver(data) {
 }
 
-LowDriver::~LowDriver() {
+Woofer::~Woofer() {
 }
 //// end public member methods
 

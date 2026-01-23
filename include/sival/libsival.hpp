@@ -151,7 +151,8 @@ enum class EnclosureType {
 
 enum class ErrorCode {
     OutOfRange,
-    FileAccessError
+    FileAccessError,
+    DriverCreation
 };
 
 enum class ResponseType {

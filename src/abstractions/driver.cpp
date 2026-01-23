@@ -39,6 +39,10 @@ namespace SiVAL::Engine {
 
 //// begin public member methods
 AbstractDriver::AbstractDriver(nlohmann::json &data) {
+
+    return;
+
+
     // Wird nicht mehr benötigt, da das ganze jetzt über die DriverFactory erledigt wird.
     //
     // std::ifstream file(json);

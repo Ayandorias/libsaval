@@ -35,15 +35,15 @@ namespace SiVAL::Engine::Driver {
  * @brief
  *
  */
-class LIB_SIVAL_EXPORT LowDriver : public AbstractDriver
+class LIB_SIVAL_EXPORT Woofer : public AbstractDriver
 {
 
     //// begin public member methods
 public:
     /// Constructor
-    explicit LowDriver(nlohmann::json &data);
+    explicit Woofer(nlohmann::json data);
     /// Destructor
-    virtual ~LowDriver();
+    virtual ~Woofer();
     //// end public member methods
 
     //// begin public member methods (internal use only)

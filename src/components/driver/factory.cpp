@@ -12,11 +12,13 @@
 
 //// begin system includes
 #include <sival/libsival.hpp>
+#include <fstream>
 //// end system includes
 
 //// begin project specific includes
 #include <sival/core/exceptions.hpp>
-#include "sival/components/driver/factory.hpp"
+#include <sival/components/driver/woofer.hpp>
+#include <sival/components/driver/factory.hpp>
 //// end project specific includes
 
 //// begin using namespaces
@@ -37,18 +39,18 @@
 namespace SiVAL::Engine::Driver {
 //// begin public member methods
 std::shared_ptr<AbstractDriver> Factory::create(DriverRole expectedRole, const std::string& jsonFilePath) {
-    // // --- Step 1: Open and parse the JSON file once ---
-    // std::ifstream file(jsonFilePath);
-    // if (!file.is_open()) {
-    //     throw FileAccessException("DriverFactory cannot open file: " + jsonFilePath);
-    // }
+    // --- Step 1: Open and parse the JSON file once ---
+    std::ifstream file(jsonFilePath);
+    if (!file.is_open()) {
+        throw SiVAL::Engine::Exceptions::FileAccessError("DriverFactory cannot open file: " + jsonFilePath);
+    }
 
-    // nlohmann::json data;
-    // try {
-    //     file >> data;
-    // } catch (const nlohmann::json::parse_error& e) {
-    //     throw DriverCreationException("DriverFactory failed to parse JSON: " + std::string(e.what()));
-    // }
+    nlohmann::json data;
+    try {
+        file >> data;
+    } catch (const nlohmann::json::parse_error& e) {
+        throw SiVAL::Engine::Exceptions::DriverCreationException("DriverFactory failed to parse JSON: " + std::string(e.what()));
+    }
 
     // // --- Step 2: Extract the actual type from the JSON data ---
     // const std::string actualType = data.at("general_info").value("speaker_type", "unknown");
@@ -63,7 +65,7 @@ std::shared_ptr<AbstractDriver> Factory::create(DriverRole expectedRole, const s
     // The 'data' object is moved into the constructor.
 
     // if (actualType == "Woofer") {
-    //     return std::make_unique<Driver::Woofer>(std::move(data));
+        return std::make_unique<SiVAL::Engine::Driver::Woofer>(std::move(data));
     // }
 
     // if (actualType == "SubWoofer") {

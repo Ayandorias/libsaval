@@ -36,10 +36,18 @@ public:
     }
 };
 
-class FileAccessError : public Exception {
+class LIB_SIVAL_EXPORT FileAccessError : public Exception {
 public:
     FileAccessError(const std::string &msg)
         :Exception(msg, SiVAL::Engine::ErrorCode::FileAccessError) {
+    }
+};
+
+class LIB_SIVAL_EXPORT DriverCreationException : public Exception {
+public:
+    DriverCreationException(const std::string &msg)
+        : Exception(msg, SiVAL::Engine::ErrorCode::DriverCreation) {
+
     }
 };
 } // namespace Exception

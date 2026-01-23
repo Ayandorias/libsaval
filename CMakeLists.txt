@@ -26,7 +26,7 @@ add_library(libSiVAL SHARED
 
   # Driver
   include/sival/components/driver/factory.hpp   src/components/driver/factory.cpp
-  include/sival/components/driver/lowdriver.hpp src/components/driver/lowdriver.cpp
+  include/sival/components/driver/woofer.hpp src/components/driver/woofer.cpp
 
   # Enclosure
   include/sival/components/enclosure/factory.hpp src/components/enclosure/factory.cpp
