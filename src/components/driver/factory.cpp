@@ -13,6 +13,8 @@
 //// begin system includes
 #include <sival/libsival.hpp>
 #include <fstream>
+
+#include <iostream>
 //// end system includes
 
 //// begin project specific includes

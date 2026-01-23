@@ -40,9 +40,6 @@ namespace SiVAL::Engine {
 //// begin public member methods
 AbstractDriver::AbstractDriver(nlohmann::json &data) {
 
-    return;
-
-
     // Wird nicht mehr benötigt, da das ganze jetzt über die DriverFactory erledigt wird.
     //
     // std::ifstream file(json);
@@ -93,12 +90,16 @@ AbstractDriver::AbstractDriver(nlohmann::json &data) {
     m_pe = ep.at("pe").at("value").get<double>();
     m_pmax = ep.at("pmax").at("value").get<double>();
     m_motor_constant = ep.at("motor_constant").at("value").get<double>();
-    m_flux_density = ep.at("flux_density").at("value").get<double>();
+    if(!ep.at("flux_density").is_null()) {
+        m_flux_density = ep.at("flux_density").at("value").get<double>();
+    } else {
+        m_flux_density = 1;
+    }
 
     // Fundamental Thiele-Small Parameters
     const auto& tsp = data.at("thiele_small_parameters");
     m_fs = tsp.at("fs").at("value").get<double>();
-    m_qms = tsp.at("qms").at("value").get<double>();
+    m_qms = tsp.at("qms").get<double>();
     m_mms_kg = getConvertedValue(tsp, "mms", SIConverter::toMass);
     m_sd_m2 = getConvertedValue(tsp, "sd", SIConverter::toArea);
 
@@ -112,25 +113,52 @@ AbstractDriver::AbstractDriver(nlohmann::json &data) {
     const auto& pd = data.at("physical_dimensions");
     m_nominal_diameter = pd.at("nominal_diameter").get<std::string>();
     m_vc_diameter_m = getConvertedValue(pd, "vc_diameter", SIConverter::toLength);
-    m_winding_height_m = getConvertedValue(pd, "winding_height", SIConverter::toLength);
-    m_air_gap_height_m = getConvertedValue(pd, "air_gap_height", SIConverter::toLength);
+
+    if(!pd.at("winding_height").is_null()) {
+        m_winding_height_m = getConvertedValue(pd, "winding_height", SIConverter::toLength);
+    } else {
+        m_winding_height_m = 0;
+    }
+    if(!pd.at("air_gap_height").is_null()) {
+        m_air_gap_height_m = getConvertedValue(pd, "air_gap_height", SIConverter::toLength);
+    } else {
+        m_air_gap_height_m = 0;
+    }
+
     m_effective_diameter_m = getConvertedValue(pd, "effective_diameter", SIConverter::toLength);
-    m_baffle_cutout_diameter_m = getConvertedValue(pd, "baffle_cutout_diameter", SIConverter::toLength);
-    m_volume_occupied_m3 = getConvertedValue(pd, "volume_occupied", SIConverter::toVolume);
+
+    // if(!pd.at("baffle_cutout_diameter").is_null()) {
+    //     m_baffle_cutout_diameter_m = getConvertedValue(pd, "baffle_cutout_diameter", SIConverter::toLength);
+    // } else {
+    //     m_baffle_cutout_diameter_m = 0;
+    // }
+
+    if(!pd.at("volume_occupied").is_null()) {
+        m_volume_occupied_m3 = getConvertedValue(pd, "volume_occupied", SIConverter::toVolume);
+    } else {
+        m_volume_occupied_m3 = 0;
+    }
     m_net_weight_kg = getConvertedValue(pd, "net_weight", SIConverter::toMass);
-    m_material = pd.at("material").get<std::string>();
+    // m_material = pd.at("material").get<std::string>();
+
+
+    if (!pd.at("material").is_null()) {
+        m_material = pd.at("material").get<std::string>();
+    } else {
+        m_material = "N/A";
+    }
 
     // --- Step 2: Read or calculate derivable parameters ---
     // The order is important due to dependencies.
 
     if (tsp.contains("qes")) {
-        m_qes = tsp.at("qes").at("value").get<double>();
+        m_qes = tsp.at("qes").get<double>();
     } else {
         m_qes = calculateQes();
     }
 
     if (tsp.contains("qts")) {
-        m_qts = tsp.at("qts").at("value").get<double>();
+        m_qts = tsp.at("qts").get<double>();
     } else {
         m_qts = calculateQts();
     }
