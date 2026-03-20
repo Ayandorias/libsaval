@@ -13,6 +13,7 @@
 //// end system includes
 
 //// begin project specific includes
+#include <sival/libsival_export.hpp>
 #include <sival/abstractions/enclosure.hpp>
 //// end project specific includes
 
@@ -54,7 +55,7 @@ class LIB_SIVAL_EXPORT Factory
 
     //// begin public member methods
 public:
-    static std::unique_ptr<AbstractEnclosure> create(EnclosureType type);
+    static std::unique_ptr<AbstractEnclosure> create(EnclosureType type, const std::string &filename);
     //// end public member methods
 
     //// begin public member methods (internal use only)

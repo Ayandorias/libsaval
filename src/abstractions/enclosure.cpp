@@ -50,8 +50,8 @@ double AbstractEnclosure::volume() {
 //// end public member methods (internal use only)
 
 //// begin protected member methods
-AbstractEnclosure::AbstractEnclosure(SiVAL::Engine::EnclosureType type)
-    : m_type(type) {
+AbstractEnclosure::AbstractEnclosure(SiVAL::Engine::EnclosureType type, nlohmann::json data, const std::string &filename)
+    : m_type(type), m_data(data), m_filename(filename) {
 }
 AbstractEnclosure::AbstractEnclosure(const std::string &json) {
 

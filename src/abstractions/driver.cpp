@@ -38,7 +38,8 @@ using json = nlohmann::json;
 namespace SiVAL::Engine {
 
 //// begin public member methods
-AbstractDriver::AbstractDriver(nlohmann::json &data) {
+AbstractDriver::AbstractDriver(nlohmann::json &data, const std::string &filename) {
+    m_filename = filename;
 
     // Wird nicht mehr benötigt, da das ganze jetzt über die DriverFactory erledigt wird.
     //
@@ -76,7 +77,7 @@ AbstractDriver::AbstractDriver(nlohmann::json &data) {
     m_comment = gi.at("comment").get<std::string>();
     m_model = gi.at("model").get<std::string>();
     m_indexed = gi.at("indexed").get<bool>();
-    m_speaker_type = gi.value("speaker_type", "");
+    m_speaker_type = gi.value("speaker_type", "Woofer");
 
     // Fundamental Electrical Parameters
     const auto& ep = data.at("electrical_parameters");
@@ -224,6 +225,10 @@ const std::string& AbstractDriver::comment() const
 const std::string& AbstractDriver::model() const
 {
     return m_model;
+}
+
+const std::string& AbstractDriver::filename() const {
+    return m_filename;
 }
 
 bool AbstractDriver::indexed() const

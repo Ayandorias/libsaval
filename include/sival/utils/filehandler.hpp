@@ -13,7 +13,7 @@
 //// end system includes
 
 //// begin project specific includes
-
+#include <sival/libsival_export.hpp>
 //// end project specific includes
 
 //// begin using namespaces
@@ -35,7 +35,7 @@ namespace SiVAL::Engine::Utils {
  * @brief
  *
  */
-class FileHandler
+class LIB_SIVAL_EXPORT FileHandler
 {
     //// begin public member methods
 public:

@@ -5,6 +5,8 @@
 #include "sival/core/roleconfig.hpp"
 #include "sival/libsival.hpp"
 
+#include <sival/libsival_export.hpp>
+
 namespace SiVAL::Engine {
 
 /**

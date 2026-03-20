@@ -9,11 +9,11 @@
  *
  */
 //// begin system includes
-#include <sival/abstractions/driver.hpp>
 //// end system includes
 
 //// begin project specific includes
-
+#include <sival/libsival_export.hpp>
+#include <sival/abstractions/driver.hpp>
 //// end project specific includes
 
 //// begin using namespaces
@@ -41,7 +41,7 @@ class LIB_SIVAL_EXPORT Woofer : public AbstractDriver
     //// begin public member methods
 public:
     /// Constructor
-    explicit Woofer(nlohmann::json data);
+    explicit Woofer(nlohmann::json data, const std::string& filename);
     /// Destructor
     virtual ~Woofer();
     //// end public member methods

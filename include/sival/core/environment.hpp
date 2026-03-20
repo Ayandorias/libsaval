@@ -1,5 +1,7 @@
 #pragma once
 
+#include <sival/libsival_export.hpp>
+
 namespace SiVAL {
 class AbstractDriverResolver;
 }
@@ -13,7 +15,7 @@ namespace SiVAL::Engine {
  * as implementations of resolver interfaces. A configured object of this class
  * is passed to library functions that need to access external resources.
  */
-class Environment
+class LIB_SIVAL_EXPORT Environment
 {
 public:
     // --- Constructor ---

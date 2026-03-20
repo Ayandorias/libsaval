@@ -33,14 +33,15 @@
 
 namespace SiVAL::Engine::Enclosure {
 //// begin public member methods
-Sealed::Sealed()
-    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Sealed) {
+Sealed::Sealed(nlohmann::json data, const std::string& filename)
+    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Sealed, data, filename) {
 }
-Sealed::Sealed(const std::string &json)
-    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Sealed) {
 
-}
 Sealed::~Sealed() {
+}
+
+std::string Sealed::toJson() {
+    return std::string();
 }
 //// end public member methods
 

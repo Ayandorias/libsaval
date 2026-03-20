@@ -32,13 +32,10 @@
 //// end static functions
 namespace SiVAL::Engine::Enclosure {
 //// begin public member methods
-Vented::Vented()
-    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Vented) {
+Vented::Vented(nlohmann::json data, const std::string& filename)
+    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Sealed, data, filename) {
 }
-Vented::Vented(const std::string &json)
-    :AbstractEnclosure(SiVAL::Engine::EnclosureType::Vented) {
 
-}
 Vented::~Vented() {
 }
 //// end public member methods

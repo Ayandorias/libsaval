@@ -38,7 +38,8 @@ namespace SiVAL::Engine {
 //// begin public member methods
 AcousticSetup::AcousticSetup(std::shared_ptr<Environment> env, EnclosureType type) {
     m_environment = env;
-    m_enclosure = Enclosure::Factory::create(type);
+    // TODO: Erst mal heraus finden, wofür das hier wieder gut ist.
+    m_enclosure = Enclosure::Factory::create(type, std::string());
 }
 AcousticSetup::AcousticSetup(std::shared_ptr<Environment> env, const std::string &json) {
     m_environment = env;

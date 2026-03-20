@@ -9,11 +9,12 @@
  *
  */
 //// begin system includes
-#include <sival/abstractions/enclosure.hpp>
 //// end system includes
 
 //// begin project specific includes
+#include <sival/libsival_export.hpp>
 #include <sival/libsival.hpp>
+#include <sival/abstractions/enclosure.hpp>
 //// end project specific includes
 
 //// begin using namespaces
@@ -40,10 +41,10 @@ class LIB_SIVAL_EXPORT Sealed : public AbstractEnclosure
 
     //// begin public member methods
 public:
-    explicit Sealed();
-    explicit Sealed(const std::string &json);
+    explicit Sealed(nlohmann::json data, const std::string &filename);
     /// Destructor
     virtual ~Sealed();
+    std::string toJson() override;
     //// end public member methods
 
     //// begin public member methods (internal use only)

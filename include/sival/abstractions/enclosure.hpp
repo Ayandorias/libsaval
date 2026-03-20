@@ -1,8 +1,9 @@
 #pragma once
 
 #include <string>
-#include "sival/libsival.hpp" // For EnclosureType
+#include "sival/libsival.hpp"
 #include "sival/libsival_export.hpp"
+#include <nlohmann/json.hpp>
 
 namespace SiVAL::Engine {
 
@@ -62,7 +63,7 @@ protected:
      * @brief Protected constructor for use by derived classes.
      * @param type The `EnclosureType` identifier for this enclosure.
      */
-    explicit AbstractEnclosure(EnclosureType type);
+    explicit AbstractEnclosure(EnclosureType type, nlohmann::json data, const std::string& filename);
 
     /**
      * @brief Protected constructor for use by derived classes.
@@ -78,6 +79,8 @@ protected:
 
     /// The internal net volume of the enclosure in liters.
     double m_volume;
+    std::string m_filename;
+    nlohmann::json m_data;
 };
 
 } // namespace SiVAL

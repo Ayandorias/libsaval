@@ -13,6 +13,7 @@
 //// end system includes
 
 //// begin project specific includes
+#include <sival/libsival_export.hpp>
 #include <sival/abstractions/driver.hpp>
 //// end project specific includes
 

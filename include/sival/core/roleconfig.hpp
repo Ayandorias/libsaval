@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <sival/libsival_export.hpp>
 
 // Forward declaration to avoid including the full driver header
 namespace SiVAL::Engine {

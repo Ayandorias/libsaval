@@ -9,11 +9,12 @@
  *
  */
 //// begin system includes
-#include <sival/abstractions/enclosure.hpp>
 //// end system includes
 
 //// begin project specific includes
+#include <sival/libsival_export.hpp>
 #include <sival/libsival.hpp>
+#include <sival/abstractions/enclosure.hpp>
 //// end project specific includes
 
 //// begin using namespaces
@@ -40,8 +41,7 @@ class LIB_SIVAL_EXPORT Vented : public AbstractEnclosure
 
     //// begin public member methods
 public:
-    explicit Vented();
-    explicit Vented(const std::string &json);
+    explicit Vented(nlohmann::json data, const std::string &filename);
     virtual ~Vented();
     //// end public member methods
 

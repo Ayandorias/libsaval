@@ -13,7 +13,7 @@
 //// end system includes
 
 //// begin project specific includes
-
+#include <sival/libsival_export.hpp>
 //// end project specific includes
 
 //// begin using namespaces

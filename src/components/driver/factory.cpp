@@ -66,8 +66,30 @@ std::shared_ptr<AbstractDriver> Factory::create(DriverRole expectedRole, const s
     // --- Step 4: Create the appropriate driver instance ---
     // The 'data' object is moved into the constructor.
 
+    switch(expectedRole) {
+    case SiVAL::Engine::DriverRole::SUBWOOFER: {
+        break;
+    }
+    case SiVAL::Engine::DriverRole::WOOFER: {
+        return std::make_unique<SiVAL::Engine::Driver::Woofer>(std::move(data), jsonFilePath);
+        break;
+    }
+    case SiVAL::Engine::DriverRole::WOOFER_2: {
+        break;
+    }
+    case SiVAL::Engine::DriverRole::MIDRANGE: {
+        break;
+    }
+    case SiVAL::Engine::DriverRole::TWEETER: {
+        break;
+    }
+    case SiVAL::Engine::DriverRole::FULLRANGE: {
+        break;
+    }
+    default: {}
+    }
+
     // if (actualType == "Woofer") {
-        return std::make_unique<SiVAL::Engine::Driver::Woofer>(std::move(data));
     // }
 
     // if (actualType == "SubWoofer") {

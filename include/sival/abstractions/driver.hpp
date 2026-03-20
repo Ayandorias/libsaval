@@ -15,6 +15,7 @@
 //// end system includes
 
 //// begin project specific includes
+#include <sival/libsival_export.hpp>
 #include <sival/libsival.hpp>
 //// end project specific includes
 
@@ -206,7 +207,7 @@ public:
      * @throws nlohmann::data::out_of_range If a required *fundamental* JSON field is missing.
      * @throws nlohmann::data::type_error If a JSON field has the wrong type.
      */
-    explicit AbstractDriver(nlohmann::json &data);
+    explicit AbstractDriver(nlohmann::json &data, const std::string& filename);
 
     /**
      * @brief Default destructor.
@@ -250,6 +251,7 @@ public:
      */
     const std::string& model() const;
 
+    const std::string& filename() const;
     /** * @brief Returns whether the driver is indexed in a database.
      * @return bool True if indexed, false otherwise.
      */
@@ -543,6 +545,7 @@ private:
     // General Info
     std::string m_uuid;
     std::string m_brand;
+    std::string m_filename;
     std::string m_manufacturer;
     std::string m_providedby;
     std::string m_comment;

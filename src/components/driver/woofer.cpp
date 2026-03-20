@@ -33,8 +33,8 @@
 
 namespace SiVAL::Engine::Driver {
 //// begin public member methods
-Woofer::Woofer(nlohmann::json data)
-    :AbstractDriver(data) {
+Woofer::Woofer(nlohmann::json data, const std::string &filename)
+    :AbstractDriver(data, filename) {
 }
 
 Woofer::~Woofer() {
